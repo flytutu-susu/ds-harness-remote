@@ -2446,6 +2446,7 @@ If a code was sent, recover the original submission without changing it.`,
     startSignIn: "Start sign-in",
     allowControlCurrentDevice: "Allow control of this device",
     allowControlDevice: "Allow control of this device",
+    noConnectedDevices: "No devices connected",
     connectedClientCount: "{count} connected",
     checkAcp: "Check backend",
     checkingAcp: "Checking ACP\u2026",
@@ -3234,6 +3235,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     startSignIn: "\u5F00\u59CB\u767B\u5F55",
     allowControlCurrentDevice: "\u5141\u8BB8\u63A7\u5236\u672C\u673A",
     allowControlDevice: "\u5141\u8BB8\u63A7\u5236\u672C\u673A",
+    noConnectedDevices: "\u6682\u65E0\u8BBE\u5907\u8FDE\u63A5",
     connectedClientCount: "{count} \u53F0\u5DF2\u8FDE\u63A5",
     checkAcp: "\u68C0\u6D4B\u540E\u7AEF",
     checkingAcp: "\u6B63\u5728\u68C0\u6D4B ACP\u2026",
@@ -4022,6 +4024,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     startSignIn: "\u041D\u0430\u0447\u0430\u0442\u044C \u0432\u0445\u043E\u0434",
     allowControlCurrentDevice: "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044C \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u044D\u0442\u0438\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u043E\u043C",
     allowControlDevice: "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044C \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u044D\u0442\u0438\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u043E\u043C",
+    noConnectedDevices: "\u041D\u0435\u0442 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0451\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432",
     connectedClientCount: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E: {count}",
     checkAcp: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434",
     checkingAcp: "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 ACP\u2026",
@@ -4810,6 +4813,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     startSignIn: "\u041F\u043E\u0447\u0430\u0442\u0438 \u0432\u0445\u0456\u0434",
     allowControlCurrentDevice: "\u0414\u043E\u0437\u0432\u043E\u043B\u0438\u0442\u0438 \u043A\u0435\u0440\u0443\u0432\u0430\u043D\u043D\u044F \u0446\u0438\u043C \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0454\u043C",
     allowControlDevice: "\u0414\u043E\u0437\u0432\u043E\u043B\u0438\u0442\u0438 \u043A\u0435\u0440\u0443\u0432\u0430\u043D\u043D\u044F \u0446\u0438\u043C \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0454\u043C",
+    noConnectedDevices: "\u041D\u0435\u043C\u0430\u0454 \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0445 \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0457\u0432",
     connectedClientCount: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E: {count}",
     checkAcp: "\u041F\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438 \u0431\u0435\u043A\u0435\u043D\u0434",
     checkingAcp: "\u041F\u0435\u0440\u0435\u0432\u0456\u0440\u043A\u0430 ACP\u2026",
@@ -8429,13 +8433,18 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
       ".dshRemoteSessionHeader.dshRemoteHeaderSeat{position:static;inset:auto;transform:none;max-width:min(40vw,360px);min-width:0;flex:0 1 auto}.dshRemoteHeaderSeat .dshRemoteSessionTarget{max-width:140px}.dshRemoteHeaderSeat .dshRemoteNetwork{min-width:0;overflow:hidden;text-overflow:ellipsis}@container(max-width:760px){.dshRemoteHeaderSeat .dshRemoteSessionTarget{display:none}}@container(max-width:480px){.dshRemoteHeaderSeat>svg{display:none}.dshRemoteSessionHeader.dshRemoteHeaderSeat{gap:4px}}",
       ".dshRemoteHostReferencePanel{position:fixed;z-index:2147483000;top:56px;right:20px;bottom:auto;width:min(380px,calc(100vw - 40px));box-sizing:border-box;padding:16px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:12px;box-shadow:0 12px 36px var(--dsw-alias-shadow-l2);}.dshRemoteHostReferencePanel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.dshRemoteHostReferencePanel header button{border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}.dshRemoteHostReferencePanel dl{margin:0}.dshRemoteHostReferencePanel dl>div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--dsw-alias-border-l2)}.dshRemoteHostReferencePanel dt{color:var(--dsw-alias-label-tertiary)}.dshRemoteHostReferencePanel dd{margin:0;overflow-wrap:anywhere}.dshRemoteHostReferencePanel .isMono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}",
       ".dshRemoteModeButton:focus-visible,.dshRemotePage button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}",
-      ".dshRemotePage{width:min(720px,100%);max-height:min(760px,calc(100vh - 40px));display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#fff));color:var(--dsw-alias-label-primary);border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.35);overflow:hidden;animation:dshRemotePageIn .18s cubic-bezier(.25,1,.5,1);-webkit-app-region:no-drag}",
-      ".dshRemotePageHeader{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:10px 24px 14px;border-bottom:1px solid var(--dsw-alias-border-l2);-webkit-app-region:no-drag}",
-      ".dshRemotePageHeader strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;line-height:24px;font-weight:600}.dshRemotePageHeader p{grid-column:1/-1;margin:0;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:20px}",
-      ".dshRemotePageActions{grid-column:2;grid-row:1;display:flex;align-items:center;gap:4px;margin-inline-end:-8px}.dshRemotePageActions>button{height:34px;min-width:34px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;line-height:20px;cursor:pointer;-webkit-app-region:no-drag}",
+      ".dshRemotePage{box-sizing:border-box;width:min(780px,100%);max-height:min(760px,calc(100vh - 40px));display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-base,#fff));color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:18px;box-shadow:var(--dsw-shadow-lv3,0 24px 64px rgba(0,0,0,.28));overflow:hidden;animation:dshRemotePageIn .18s cubic-bezier(.25,1,.5,1);-webkit-app-region:no-drag}",
+      ".dshRemotePageHeader{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;box-sizing:border-box;min-height:76px;padding:16px 20px;border-bottom:1px solid var(--dsw-alias-border-l2);-webkit-app-region:no-drag}",
+      ".dshRemotePageHeader strong{overflow:hidden;text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;font-size:17px;line-height:1.4;font-weight:600}.dshRemotePageHeader p{grid-column:1/-1;margin:0;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:20px}",
+      ".dshRemotePageActions{grid-column:2;grid-row:1;display:flex;align-items:center;gap:6px}.dshRemotePageActions>button{height:34px;min-width:34px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;line-height:20px;cursor:pointer;-webkit-app-region:no-drag}",
       ".dshRemotePageActions>button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.dshRemotePageActions>button:active:not(:disabled){background:var(--dsw-alias-border-l2)}.dshRemotePageActions>button:disabled{opacity:.5;cursor:default}",
+      `.dshRemotePage:focus { outline:none }
+    .dshRemotePageActions>button { color:var(--dsw-alias-label-secondary); border-radius:10px }
+    .dshRemotePageRefresh span { display:none }
+    .dshRemotePage .dshRemotePageActions>.dshRemotePageBack{width:auto;min-width:0;padding:0 12px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;font-weight:500}
+    .dshRemotePage .dshRemotePageActions>.dshRemotePageBack:hover:not(:disabled){border-color:var(--dsw-alias-label-dimmed);color:var(--dsw-alias-label-primary)}`,
       "@keyframes dshRemoteRefresh{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:no-preference){.dshRemotePageRefresh[aria-busy=true] svg{animation:dshRemoteRefresh 1s linear infinite}}",
-      ".dshRemotePageBody{padding:24px;overflow:auto;display:flex;flex-direction:column;gap:24px}.dshRemotePageBody button{font:inherit;color:inherit}",
+      ".dshRemotePageBody{padding:20px 22px 22px;overflow:auto;display:flex;flex-direction:column;gap:18px}.dshRemotePageBody button{font:inherit;color:inherit}",
       ".dshRemotePageTitleRow{display:flex;align-items:center;gap:10px;min-width:0}.dshRemotePageTitleRow>strong{min-width:0;flex:0 1 auto}.dshRemoteStarLink{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-size:12px;font-weight:400;text-decoration:none}.dshRemoteStarLink:hover{color:var(--dsw-alias-label-primary);text-decoration:underline;text-underline-offset:3px}.dshRemoteStarLink:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:3px;border-radius:3px}",
       // Update affordances in the host's own update-indicator look: the labeled
       // sidebar entry button (full width again, as before cab95ec) carries the
@@ -8866,7 +8875,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
       .dshRemoteModelShareRow input { grid-column: 1 / -1; grid-row: 2; }
       .dshRemoteModelShareRow button { grid-column: 2; grid-row: 1; }
     }`,
-      `.dshRemotePageBody:has(>.dshRemoteHosts) { gap: 16px; padding-block: 16px; }
+      `.dshRemotePageBody>.dshRemoteHint { margin:0; line-height:1.5; }
     .dshRemoteHosts { container-type: inline-size; position: relative; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
     .dshRemoteHosts .dshRemoteHostAccount { grid-template-columns: minmax(0,1fr); padding: 16px; margin-bottom: 16px; border: 0; border-radius: 12px; background: var(--dsw-alias-bg-layer-2); }
     .dshRemoteHostRegister { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -8905,8 +8914,6 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     .dshRemoteHostList.isCollapsed { max-height: none; }
     .dshRemoteHostList>p { margin: 8px 12px; color: var(--dsw-alias-label-secondary); }
     .dshRemoteHostList>button { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px; text-align: start; background: transparent; border: 0; border-radius: 10px; cursor: pointer; overflow-wrap: anywhere; }
-    .dshRemoteHostList>button:is(:hover,:focus-visible):enabled, .dshRemoteHostList>button[aria-current=true] { background: var(--dsw-alias-interactive-bg-hover); }
-    .dshRemoteHostList>button:enabled:active { background: var(--dsw-alias-interactive-bg-active); }
     .dshRemoteHostList>button:focus-visible { outline-offset: -2px; }
     .dshRemoteHostList>button:disabled { cursor: default; }
     .dshRemoteHostList>button:disabled:not([aria-current]) { color: var(--dsw-alias-label-secondary); }
@@ -8915,7 +8922,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     .dshRemoteHostList small, .dshRemoteClientRow small { color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 20px; }
     .dshRemoteHostList>button>small, .dshRemoteClientRow>small { flex: none; max-width: 45%; text-align: end; }
     .dshRemoteHostList>button:enabled>small, .dshRemoteHostList>button[aria-current]>small { color: var(--dsw-alias-state-success-primary); }
-    .dshRemoteHosts>.dshRemoteHint { margin: -6px 0 12px; line-height: 20px; }
+
 
     .dshRemoteConnectedPanel { box-sizing: border-box; position: absolute; inset-inline-end: 0; z-index: 4; width: min(340px,100%); max-height: min(280px,40vh); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--dsw-alias-border-l2); border-radius: 12px; background: var(--dsw-alias-bg-layer-2); box-shadow: 0 10px 28px var(--dsw-alias-shadow-l2); padding: 12px 14px 4px; }
     .dshRemoteConnectedPanelHeader { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-bottom: 4px; }
@@ -8924,16 +8931,27 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     .dshRemoteClientRow + .dshRemoteClientRow { border-top: 1px solid var(--dsw-alias-border-l2); }
     .dshRemoteClientRow .dshRemoteClientOnline { display: inline-flex; align-items: center; gap: 6px; color: var(--dsw-alias-state-success-primary); }
     .dshRemoteClientOnline::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .dshRemoteHostLoading { display: inline-flex; align-items: center; }
-    .dshRemoteAccountFooter, .dshRemoteAccountActions, .dshRemoteHostNameLine { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; min-width: 0; overflow-wrap: anywhere; }
-    .dshRemoteAccountFooter { border-top: 1px solid var(--dsw-alias-border-l2); padding-top: 12px; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 20px; }
-    .dshRemoteHostNameLine { gap: 4px 8px; }
-    .dshRemoteAccountActions { margin-inline-start: auto; justify-content: flex-end; }
+    .dshRemoteFooterStatus { display:flex; align-items:center; justify-content:center; gap:8px; flex:1 1 88px; min-width:24px; min-height:16px; text-align:center; }
+    .dshRemoteAccountProfile { display:flex; flex-wrap:wrap; align-items:center; flex:1 1 220px; gap:4px 16px; min-width:0; overflow-wrap:anywhere; }
+    .dshRemoteAccountFooter, .dshRemoteAccountActions { display:flex; align-items:center; flex-wrap:wrap; min-width:0; overflow-wrap:anywhere; }
+    .dshRemotePage .dshRemoteAccountFooter{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin:2px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--dsw-alias-border-l2);border-radius:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px}
+    .dshRemotePage .dshRemoteAccountActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0;min-width:0}
+
     .dshRemoteAccountFooter button, .dshRemoteAccountFooter a { padding: 6px 0; border: 0; background: transparent; cursor: pointer; text-underline-offset: 3px; }
     .dshRemoteAccountFooter .dshRemoteAccountUpdate { color: var(--dsw-alias-brand-primary); font-weight: 500; text-decoration: none; }
     .dshRemoteAccountPlan { color: var(--dsw-alias-label-primary); text-decoration: underline; }
     @media (max-width: 760px) { .dshRemoteAccountPlanCopy { display: none; } }
     .dshRemoteAccountFooter :is(a,button:enabled):hover { color: var(--dsw-alias-label-primary); text-decoration: underline; }
+    .dshRemotePage :is(.dshRemoteAccountSettings,.dshRemoteAccountExit) {
+      display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:0 12px;
+      border:1px solid transparent; border-radius:9px; color:var(--dsw-alias-label-secondary);
+      font-size:13px; font-weight:500; line-height:1.2; white-space:nowrap; transition:background .16s,color .16s;
+    }
+    .dshRemotePage .dshRemoteAccountSettings:enabled:hover {
+      background:var(--dsw-alias-interactive-bg-hover); color:var(--dsw-alias-label-primary); text-decoration:none;
+    }
+    .dshRemotePage .dshRemoteAccountExit { color:var(--dsw-alias-state-error-primary); }
+    .dshRemotePage .dshRemoteAccountExit:hover:not(:disabled){border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 26%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 9%,transparent);color:var(--dsw-alias-state-error-primary);text-decoration:none}
     .dshRemoteAccountFooter button:disabled { opacity: .6; cursor: default; }
     .dshRemoteHosts :is(input,a,.dshRemoteConnectedPanel):focus-visible, .dshRemoteAccountFooter a:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
     .dshRemoteHosts :is(a,button:enabled):active, .dshRemoteAccountFooter :is(a,button:enabled):active { opacity: .8; }`,
@@ -8956,15 +8974,23 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     .dshRemoteWorkspaceLists button { border:0; border-radius:8px; background:transparent; cursor:pointer; padding:8px 12px }
     .dshRemoteWorkspaceLists button:enabled:hover { background:var(--dsw-alias-interactive-bg-hover) }
     .dshRemoteWorkspaceLists button:enabled:active { background:var(--dsw-alias-interactive-bg-active,var(--dsw-alias-interactive-bg-hover)) }
-    .dshRemoteWorkspaceLists .dshRemoteAddWorkspace { width:40px; height:40px; display:grid; place-items:center; flex:none; padding:0 }
+    .dshRemoteWorkspaceLists .dshRemoteAddWorkspace { width:32px; height:32px; display:grid; place-items:center; flex:none; padding:0; border:1px solid var(--dsw-alias-border-l2); border-radius:9px }
     .dshRemoteAddWorkspaceIcon { width:20px; height:20px }
     .dshRemoteWorkspaceLists .dshRemoteCancelWorkspace { flex:none; color:var(--dsw-alias-label-secondary); font-size:13px }
     .dshRemoteDirectoryList,.dshRemoteFolderList { display:grid; grid-template-columns:minmax(0,1fr); gap:2px }
+    .dshRemoteDirectoryList:not(:empty),.dshRemoteFolderList:not(:empty) {
+      gap:0; border:1px solid var(--dsw-alias-border-l2); border-radius:12px; overflow:hidden;
+    }
+    .dshRemoteWorkspaceLists :is(.dshRemoteDirectoryList,.dshRemoteFolderList)>button {
+      border-radius:0; border-bottom:1px solid var(--dsw-alias-border-l3);
+    }
+    .dshRemoteWorkspaceLists :is(.dshRemoteDirectoryList,.dshRemoteFolderList)>button:last-child { border-bottom:0 }
     .dshRemoteDirectoryList>button:not(.dshRemoteWorkspaceMore) {
+      min-height:52px; padding:10px 14px;
       display:grid; grid-template-columns:22px minmax(0,1fr); gap:2px 10px; text-align:start;
     }
     .dshRemoteDirectoryList>button.isSelected {
-      background:var(--dsw-alias-interactive-bg-hover); box-shadow:inset 0 0 0 1px var(--dsw-alias-brand-primary);
+      background:var(--dsw-alias-interactive-bg-hover); box-shadow:inset 3px 0 0 var(--dsw-alias-label-primary);
     }
     .dshRemoteWorkspaceIcon { grid-row:1/3; align-self:center; width:22px; height:22px; object-fit:contain; border-radius:6px }
     .dshRemoteWorkspaceIcon:not(.isGpt) { box-sizing:border-box; padding:2px; background:color-mix(in srgb,var(--dsw-alias-label-secondary) 65%,var(--dsw-alias-bg-base)) }
@@ -8974,7 +9000,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     .dshRemoteWorkspaceLists .dshRemoteWorkspaceMore { width:100%; min-height:36px; padding:6px; font-size:13px; color:var(--dsw-alias-label-secondary) }
     .dshRemoteWorkspaceLists .dshRemoteWorkspaceMore:hover { color:var(--dsw-alias-label-primary) }
     .dshRemoteWorkspaceLists p { margin:12px 0; color:var(--dsw-alias-label-secondary); font-size:13px }
-    .dshRemoteDirectoryLoading { display:flex; align-items:center; gap:8px }
+    .dshRemoteDirectoryLoading { display:flex; align-items:center; justify-content:center; gap:8px; min-height:64px }
     .dshRemoteDirectoryLoading .dshRemoteLoginSpinner { order:0 }
     .dshRemoteFolderBrowser { min-height:min(280px,36vh) }
     .dshRemotePathBar { display:flex; gap:8px; margin-bottom:8px }
@@ -8984,11 +9010,10 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     .dshRemoteCrumbs>button { max-width:100%; min-height:32px; padding:5px 7px; color:var(--dsw-alias-label-secondary); font-size:13px; overflow-wrap:anywhere }
     .dshRemoteCrumbs>button:not(:last-child)::after { content:" /"; color:var(--dsw-alias-label-tertiary) }
     .dshRemoteBrowser .dshRemoteCrumbs>button[aria-current] { opacity:1; color:var(--dsw-alias-label-primary); font-weight:600 }
-    .dshRemoteFolderList { border-top:1px solid var(--dsw-alias-border-l2); padding-top:4px }
     .dshRemoteFolderList>button { min-height:40px; display:flex; align-items:center; gap:10px; text-align:start; overflow-wrap:anywhere }
     .dshRemoteFolderList svg { flex:none; color:var(--dsw-alias-label-secondary) }
     .dshRemoteFolderBrowser>small { display:block; margin-top:8px; color:var(--dsw-alias-state-warning-primary,var(--dsw-alias-label-secondary)); font-size:13px }
-    .dshRemoteOpenBar { display:flex; flex:none; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--dsw-alias-border-l2) }
+    .dshRemoteOpenBar { display:flex; flex:none; align-items:center; flex-wrap:wrap; gap:20px; margin-top:20px; padding:12px 14px; border:1px solid var(--dsw-alias-border-l2); border-radius:12px; background:var(--dsw-alias-bg-layer-2) }
     .dshRemoteOpenBar>div { min-width:0; flex:1 1 200px; display:flex; flex-direction:column; gap:3px }
     .dshRemoteOpenBar span { color:var(--dsw-alias-label-secondary); font-size:13px }
     .dshRemoteOpenBar strong { overflow:auto; max-height:4.5em; overflow-wrap:anywhere; user-select:text; font-size:13px; font-weight:500 }
@@ -9130,51 +9155,51 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
       `
       .dshRemoteHosts { --dsh-remote-status-ok: color-mix(in srgb, var(--dsw-alias-state-success-primary) 58%, var(--dsw-alias-label-primary)); }
       .dshRemoteHostToolbar {
-        display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px;
-        padding:0 0 8px; overflow:visible; scrollbar-gutter:auto;
+        display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;
+        padding:0 0 14px; overflow:visible; scrollbar-gutter:auto;
       }
-      .dshRemoteHostToolbar>.dshRemoteHostTitle { font-size:15px; font-weight:600; line-height:22px; white-space:nowrap; }
+      .dshRemoteHostToolbar>.dshRemoteHostTitle { font-size:13px; font-weight:600; line-height:22px; white-space:nowrap; }
       .dshRemoteHostToolbar .dshRemoteManageHosts {
-        margin-inline-start:0; color:var(--dsw-alias-label-secondary); font-size:13px; font-weight:500; line-height:20px;
+        margin-inline-start:0; color:var(--dsw-alias-label-secondary); font-size:12px; font-weight:500; line-height:20px;
         padding-block:5px; white-space:nowrap;
       }
       .dshRemoteHostToolbar .dshRemoteManageHosts:hover { color:var(--dsw-alias-label-primary); }
       .dshRemoteHostToolbar .dshRemoteHostControlToggle {
         display:flex; align-items:center; gap:8px; min-height:30px; min-width:0;
-        color:var(--dsw-alias-label-secondary); font-size:13px; line-height:20px;
+        color:var(--dsw-alias-label-secondary); font-size:12px; line-height:20px;
       }
-      .dshRemoteHostToolbar .dshRemoteHostControlToggle>span { min-width:0; white-space:nowrap; cursor:pointer; }
-      .dshRemoteHostToolbar .dshRemoteHostControlToggle>span:hover { color:var(--dsw-alias-label-primary); }
-      .dshRemoteHostToolbar .dshRemoteHostControlToggle>span[aria-disabled=true] { cursor:default; color:inherit; }
+      .dshRemoteHostToolbar .dshRemoteHostControlToggle>span:first-child { white-space:nowrap; }
       .dshRemoteHostToolbar .dshRemoteConnectedMenu { margin-inline-start:auto; }
-      .dshRemoteHostToolbar .dshRemoteConnectedMenu>button { color:var(--dsh-remote-status-ok); font-size:13px; }
+      .dshRemoteHostToolbar .dshRemoteConnectedMenu>button { color:var(--dsh-remote-status-ok); font-size:12px; }
       .dshRemoteHostToolbar .dshRemoteConnectedMenu>button:disabled { color:var(--dsw-alias-label-secondary); text-decoration:none; }
-      .dshRemoteHosts>.dshRemoteHint { margin:-2px 0 10px; line-height:20px; }
-
       .dshRemoteHostList {
-        max-height:320px; padding-block:0; border:0; border-top:1px solid var(--dsw-alias-border-l2); border-radius:0;
-        background:transparent; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:auto;
+        --host-row-height:64px;
+        display:flex; flex-direction:column; box-sizing:border-box; max-height:calc(5 * var(--host-row-height) + 2px); padding-block:0;
+        border:1px solid var(--dsw-alias-border-l2); border-radius:14px; background:var(--dsw-alias-bg-layer-1);
+        overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:auto;
       }
+      .dshRemoteHostList[aria-busy=true]:empty { min-height:180px; }
       .dshRemoteHostList.isCollapsed { max-height:none; overflow-y:visible; }
       .dshRemoteHostList>p { margin:12px 4px; }
       .dshRemoteHostList:has(>p:only-child) { box-sizing:border-box; min-height:180px; padding:24px 16px; display:flex; align-items:center; justify-content:center; }
       .dshRemoteHostList:has(>p:only-child)>p { max-width:100%; margin:0; text-align:center; }
       .dshRemoteHostList>button {
-        width:100%; min-height:58px; flex:0 0 auto; box-sizing:border-box;
-        display:flex; align-items:center; justify-content:space-between; gap:16px;
-        padding:10px 4px; border:0; border-bottom:1px solid var(--dsw-alias-border-l2); border-radius:0;
-        background:transparent; text-align:left; cursor:pointer; overflow-wrap:anywhere;
+        position:relative; width:100%; min-height:var(--host-row-height); flex:0 0 auto; box-sizing:border-box;
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding:11px 8px; border:0; border-inline:8px solid transparent; border-radius:0;
+        background:transparent padding-box; text-align:left; cursor:pointer; overflow-wrap:anywhere;
       }
-      .dshRemoteHostList>button:last-child { border-bottom:0; }
-      .dshRemotePageBody:has(>.dshRemoteHosts .dshRemoteHostList>button)>.dshRemoteAccountFooter { margin-top:-16px; }
+      .dshRemoteHostList>button+button::before {
+        content:''; position:absolute; inset-inline:0; top:0; height:1px; background:var(--dsw-alias-border-l2);
+      }
       .dshRemoteHostList>button:is(:hover,:focus-visible):enabled,
-      .dshRemoteHostList>button[aria-current=true] { background:var(--dsw-alias-interactive-bg-hover); }
-      .dshRemoteHostList>button:enabled:active { background:var(--dsw-alias-interactive-bg-active); }
+      .dshRemoteHostList>button[aria-current=true] { background-color:var(--dsw-alias-interactive-bg-hover); }
+      .dshRemoteHostList>button:enabled:active { background-color:var(--dsw-alias-interactive-bg-active); }
       .dshRemoteHostList>button:focus-visible { outline-offset:-2px; }
       .dshRemoteHostList>button:disabled { cursor:default; }
-      .dshRemoteHostList>button.isOffline { opacity:.55; }
+
       .dshRemoteHostList>button:disabled:not(.isOffline):not([aria-current]) { color:inherit; }
-      .dshRemoteHostList>button>span { min-width:0; display:flex; flex-direction:column; gap:3px; }
+      .dshRemoteHostList>button>span { min-width:0; display:flex; flex-direction:column; gap:1px; }
       .dshRemoteHostList>button strong { font-size:14px; font-weight:500; line-height:22px; }
       .dshRemoteHostList>button small { color:var(--dsw-alias-label-secondary); font-size:12px; line-height:18px; }
       .dshRemoteHostList>button>small {
@@ -9185,7 +9210,15 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
         content:''; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor;
       }
       .dshRemoteHostList>button:not(.isOffline)>small { color:var(--dsh-remote-status-ok); }
-      .dshRemoteHostList>button.isOffline>small { color:var(--dsw-alias-label-tertiary); }
+      .dshRemoteHostList>button>small::after {
+        content:''; flex:none; width:6px; height:6px; margin-inline:4px 2px;
+        border:solid var(--dsw-alias-label-tertiary); border-width:1.5px 1.5px 0 0;
+        transform:rotate(45deg); visibility:hidden;
+      }
+      .dshRemoteHostList>button:enabled>small::after { visibility:visible; }
+      .dshRemoteHostList>button:enabled:is(:hover,:focus-visible)>small::after {
+        border-color:var(--dsw-alias-label-primary); transform:translateX(2px) rotate(45deg);
+      }
 
       .dshRemoteConnectedPanel {
         position:fixed; inset:auto; z-index:2147483000; box-sizing:border-box;
@@ -9265,13 +9298,15 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
     @media(max-width:620px) {
       .dshRemoteBackdrop { padding:12px }
       .dshRemotePage { max-height:calc(100vh - 24px) }
-      .dshRemotePageHeader { column-gap:8px; padding:8px 16px 12px }
+      .dshRemotePageHeader { column-gap:8px; padding:14px 16px; min-height:0 }
       .dshRemotePageHeader strong { font-size:16px }
       .dshRemotePageActions span { display:none }
       .dshRemoteSectionHeading { align-items:flex-start; flex-direction:column; gap:8px }
       .dshRemoteWorkspaceHeading { align-items:center; flex-direction:row }
       .dshRemoteSectionActions { width:100%; justify-content:space-between }
-      .dshRemotePageBody { padding:20px 16px }
+      .dshRemotePageBody { padding:16px }
+      .dshRemoteAccountProfile { flex-basis:100% }
+      .dshRemotePage .dshRemoteAccountActions { justify-content:flex-start }
       .dshRemotePathBar input,.dshRemoteOpenBar>button { min-height:48px }
     }`,
       ".dshRemoteDialog{width:min(460px,100%);max-height:80vh;overflow:auto;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:14px;padding:18px;display:grid;gap:12px;box-shadow:var(--dsw-shadow-lv2)}",
@@ -10238,7 +10273,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
       ].filter(Boolean).join(" \xB7 "), connectedClients = status?.host?.connectedClients ?? [], clientDisplayName = (client) => {
         let name = client.name.trim();
         return name === "" ? t("unknownDevice") : client.platform === "web" && isRemoteWebDefaultBrowserName(name) ? t("webBrowserDevice") : name;
-      }, connectedCount = connectedClients.length, connectedCountLabel = t("connectedClientCount", { count: connectedCount }), connectedMenu = !needsAuthorization && status?.hostAuthorizationAvailable === !0 ? React.createElement(
+      }, connectedCount = connectedClients.length, connectedCountLabel = connectedCount === 0 ? t("noConnectedDevices") : t("connectedClientCount", { count: connectedCount }), connectedMenu = !needsAuthorization && status?.hostAuthorizationAvailable === !0 ? React.createElement(
         "div",
         {
           className: "dshRemoteConnectedMenu",
@@ -10744,12 +10779,7 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
                     status?.hostAuthorizationAvailable ? React.createElement(
                       "div",
                       { className: "dshRemoteHostControlToggle" },
-                      React.createElement("span", {
-                        "aria-disabled": busy ? !0 : void 0,
-                        onClick: () => {
-                          busy || setCurrentDeviceControl(status.host?.authorized !== !0);
-                        }
-                      }, t("allowControlDevice")),
+                      React.createElement("span", null, t("allowControlDevice")),
                       React.createElement(Switch, {
                         label: t("allowControlDevice"),
                         disabled: busy,
@@ -10759,14 +10789,13 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
                     ) : null,
                     connectedMenu
                   ),
-                  connectingHost === void 0 && !serverUnavailable && listedHosts.some((device) => device.online) ? React.createElement("p", { className: "dshRemoteHint" }, t("selectHostHint")) : null,
                   React.createElement("div", {
                     className: `dshRemoteHostList${connectingHost === void 0 ? "" : " isCollapsed"}`,
                     "aria-busy": refreshingHosts || connectingHost !== void 0
-                  }, listedHosts.length === 0 ? error !== void 0 ? null : React.createElement(
+                  }, listedHosts.length === 0 ? error !== void 0 || refreshingHosts ? null : React.createElement(
                     "p",
                     { role: "status" },
-                    t(refreshingHosts ? "checkingConnection" : status?.host?.pairingHostOnly ? "pairingHostOnlyDetail" : serverUnavailable ? "serverUnavailableShort" : "noRemoteHosts")
+                    t(status?.host?.pairingHostOnly ? "pairingHostOnlyDetail" : serverUnavailable ? "serverUnavailableShort" : "noRemoteHosts")
                   ) : listedHosts.map((device) => React.createElement(
                     "button",
                     {
@@ -10795,65 +10824,15 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
                 selectedHost === void 0 ? connectingHost === void 0 ? React.createElement(
                   React.Fragment,
                   null,
+                  connectingHost === void 0 && !serverUnavailable && listedHosts.some((device) => device.online) ? React.createElement("p", { className: "dshRemoteHint" }, t("selectHostHint")) : null,
                   alert,
                   React.createElement(
                     "footer",
                     { className: "dshRemoteAccountFooter" },
-                    refreshingHosts ? React.createElement(
-                      "span",
-                      { className: "dshRemoteHostLoading", role: "status", "aria-label": t("checkingConnection") },
-                      React.createElement("span", { className: "dshRemoteLoginSpinner", "aria-hidden": !0 })
-                    ) : null,
-                    React.createElement(
-                      "span",
-                      { className: "dshRemoteHostNameLine" },
-                      React.createElement("span", null, status?.target?.name ?? status?.deviceName ?? (status?.host?.account === void 0 ? t("account") : displayRemoteAccount(status.host.account))),
-                      React.createElement(ServerNotice, {
-                        offline: discoveryUnavailable || status?.host?.online === !1 && status.host.reconnecting,
-                        linked: connectedCount > 0 || status?.connected === !0,
-                        expiresAt: status?.host?.recoveryExpiresAt ?? status?.network?.recoveryExpiresAt,
-                        t
-                      })
-                    ),
-                    updateNotice === void 0 ? null : canUpgradeInPlace ? React.createElement(
-                      React.Fragment,
-                      null,
-                      React.createElement("button", {
-                        type: "button",
-                        className: "dshRemoteAccountUpdate",
-                        disabled: upgradePhase === "running" || upgradePhase === "verifying" || upgradePhase === "started",
-                        title: upgradePhase === "failed" || upgradePhase === "unknown" ? upgradeError ?? updateNotice : updateNotice,
-                        onClick: () => void startLocalUpgrade()
-                      }, t(
-                        upgradePhase === "running" || upgradePhase === "verifying" ? "pluginUpdating" : upgradePhase === "started" ? "pluginUpdateReload" : upgradePhase === "failed" ? "pluginUpdateFailed" : upgradePhase === "unknown" ? "pluginUpdateUnknown" : "updateAvailableShort",
-                        { version: updateInfo?.latestVersion ?? "" }
-                      )),
-                      React.createElement("a", {
-                        className: "dshRemoteAccountUpdate",
-                        href: releasesUrl,
-                        target: "_blank",
-                        rel: "noreferrer",
-                        title: updateNotice
-                      }, t("pluginUpdateManual"))
-                    ) : React.createElement("a", {
-                      className: "dshRemoteAccountUpdate",
-                      href: releasesUrl,
-                      target: "_blank",
-                      rel: "noreferrer",
-                      title: updateNotice
-                    }, t("updateAvailableShort", { version: updateInfo?.latestVersion ?? "" })),
-                    props.openSettings === void 0 || !pluginNavigationAvailable ? null : React.createElement("button", {
-                      type: "button",
-                      className: "dshRemoteAccountSettings",
-                      onClick: () => {
-                        restorePageFocusRef.current = !1, setOpen(!1), props.openSettings?.();
-                      },
-                      "aria-label": t("settings"),
-                      title: t("settings")
-                    }, t("settings")),
                     React.createElement(
                       "div",
-                      { className: "dshRemoteAccountActions" },
+                      { className: "dshRemoteAccountProfile" },
+                      React.createElement("span", null, status?.target?.name ?? status?.deviceName ?? (status?.host?.account === void 0 ? t("account") : displayRemoteAccount(status.host.account))),
                       status?.serverUrl === hostedServerUrl && !status.host?.pairingHostOnly ? React.createElement(
                         "span",
                         { className: "dshRemoteAccountPlanHint" },
@@ -10866,6 +10845,61 @@ DSH Go \u626B\u7801\u6682\u4E0D\u652F\u6301\u591A\u53F0\u8BBE\u5907\u63A7\u5236\
                         }, t("membershipPlans")),
                         React.createElement("span", { className: "dshRemoteAccountPlanCopy" }, t("membershipPlansOutro"))
                       ) : null,
+                      React.createElement(
+                        "span",
+                        { className: "dshRemoteFooterStatus" },
+                        React.createElement(ServerNotice, {
+                          offline: discoveryUnavailable || status?.host?.online === !1 && status.host.reconnecting,
+                          linked: connectedCount > 0 || status?.connected === !0,
+                          expiresAt: status?.host?.recoveryExpiresAt ?? status?.network?.recoveryExpiresAt,
+                          t
+                        }),
+                        refreshingHosts ? React.createElement("span", {
+                          className: "dshRemoteLoginSpinner",
+                          role: "status",
+                          "aria-label": t("checkingConnection")
+                        }) : null
+                      )
+                    ),
+                    React.createElement(
+                      "div",
+                      { className: "dshRemoteAccountActions" },
+                      updateNotice === void 0 ? null : canUpgradeInPlace ? React.createElement(
+                        React.Fragment,
+                        null,
+                        React.createElement("button", {
+                          type: "button",
+                          className: "dshRemoteAccountUpdate",
+                          disabled: upgradePhase === "running" || upgradePhase === "verifying" || upgradePhase === "started",
+                          title: upgradePhase === "failed" || upgradePhase === "unknown" ? upgradeError ?? updateNotice : updateNotice,
+                          onClick: () => void startLocalUpgrade()
+                        }, t(
+                          upgradePhase === "running" || upgradePhase === "verifying" ? "pluginUpdating" : upgradePhase === "started" ? "pluginUpdateReload" : upgradePhase === "failed" ? "pluginUpdateFailed" : upgradePhase === "unknown" ? "pluginUpdateUnknown" : "updateAvailableShort",
+                          { version: updateInfo?.latestVersion ?? "" }
+                        )),
+                        React.createElement("a", {
+                          className: "dshRemoteAccountUpdate",
+                          href: releasesUrl,
+                          target: "_blank",
+                          rel: "noreferrer",
+                          title: updateNotice
+                        }, t("pluginUpdateManual"))
+                      ) : React.createElement("a", {
+                        className: "dshRemoteAccountUpdate",
+                        href: releasesUrl,
+                        target: "_blank",
+                        rel: "noreferrer",
+                        title: updateNotice
+                      }, t("updateAvailableShort", { version: updateInfo?.latestVersion ?? "" })),
+                      props.openSettings === void 0 || !pluginNavigationAvailable ? null : React.createElement("button", {
+                        type: "button",
+                        className: "dshRemoteAccountSettings",
+                        onClick: () => {
+                          restorePageFocusRef.current = !1, setOpen(!1), props.openSettings?.();
+                        },
+                        "aria-label": t("settings"),
+                        title: t("settings")
+                      }, t("settings")),
                       React.createElement("button", {
                         type: "button",
                         className: "dshRemoteAccountExit",
@@ -24033,7 +24067,7 @@ ${block}` : block, m.emit(), requestAnimationFrame(() => composerTextareaRef.cur
   }
 
   // packages/plugin/src/client.ts
-  var clientModuleId = "ds-harness-remote", controlRouteBackoffStepsMs = [1e3, 2e3, 5e3, 1e4, 3e4], isHostcTunnel = (() => {
+  var clientModuleId = "ds-harness-remote", agentWorkbenchEnabled = !1, controlRouteBackoffStepsMs = [1e3, 2e3, 5e3, 1e4, 3e4], isHostcTunnel = (() => {
     try {
       return pageDocument.cookie.split(";").some((cookie) => cookie.trim() === hostcPageCookie);
     } catch {
@@ -24461,7 +24495,7 @@ ${block}` : block, m.emit(), requestAnimationFrame(() => composerTextareaRef.cur
             id: "ds-harness-remote-web-footer"
           }, WebFooter2));
         }
-        let agentStreamSeq = 0, openAgents = isHostcTunnel ? void 0 : installAgents(ctx, React, control, statusFeed, t, taskNotifications, openRemote, isHostcTunnel || typeof originalPluginFetch != "function" || typeof pageDocument > "u" ? void 0 : async (payload, onFrame, signal) => {
+        let agentStreamSeq = 0, openAgents = agentWorkbenchEnabled && !isHostcTunnel ? installAgents(ctx, React, control, statusFeed, t, taskNotifications, openRemote, isHostcTunnel || typeof originalPluginFetch != "function" || typeof pageDocument > "u" ? void 0 : async (payload, onFrame, signal) => {
           let rpcId = `agents-stream-${++agentStreamSeq}`, response = await originalPluginFetch(
             new URL(`${CONTROL_RPC_PREFIX.slice(1)}/${AGENT_STREAM_ENDPOINT}`, pageDocument.baseURI),
             {
@@ -24498,7 +24532,7 @@ ${block}` : block, m.emit(), requestAnimationFrame(() => composerTextareaRef.cur
             await reader.cancel().catch(() => {
             });
           }
-        }), nativeTitlebar = pageDocument.documentElement.hasAttribute("data-windows-titlebar") || pageDocument.documentElement.dataset.platform === "darwin", headerSlot = nativeTitlebar ? "shell.overlay" : "conversation.session.header.utilities";
+        }) : void 0, nativeTitlebar = pageDocument.documentElement.hasAttribute("data-windows-titlebar") || pageDocument.documentElement.dataset.platform === "darwin", headerSlot = nativeTitlebar ? "shell.overlay" : "conversation.session.header.utilities";
         ctx.slots.inject(headerSlot, () => ctx.slots.register({
           name: headerSlot,
           id: "ds-harness-remote-global-context",
