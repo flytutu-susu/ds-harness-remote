@@ -61,8 +61,19 @@ jobs:
           node-version: 24.22.3
           cache: pnpm
 
+      # One retry covers a transient registry/network hiccup. The log is teed
+      # because step logs need a signed-in GitHub account: the failure step at
+      # the end republishes the tail as error annotations, which anyone can
+      # read for this public repository.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        id: install
+        run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/install.log"
+          if ! pnpm install --frozen-lockfile 2>&1 | tee "$LOG"; then
+            echo '--- first pnpm install attempt failed; retrying once ---' | tee -a "$LOG"
+            pnpm install --frozen-lockfile 2>&1 | tee -a "$LOG"
+          fi
 
       - name: Build workspace packages
         run: pnpm --filter './packages/**' -r build
@@ -260,3 +271,24 @@ jobs:
           tag_name: ${{ github.ref_name }}
           files: artifacts/release/dsh-remote-ios-${{ github.ref_name }}-unsigned.ipa
           fail_on_unmatched_files: true
+
+      # The install output is otherwise only visible to signed-in users. On
+      # failure, publish its tail plus disk facts as an error annotation (the
+      # payload is capped well below GitHub's annotation limit).
+      - name: Report install failure details
+        if: failure() && steps.install.outcome == 'failure'
+        run: |
+          set -u
+          LOG="$RUNNER_TEMP/install.log"
+          test -f "$LOG" || exit 0
+          REPORT="$RUNNER_TEMP/install-report.txt"
+          {
+            echo '--- disk ---'
+            df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" 2>&1 | tail -n 4
+            echo '--- tail of pnpm install --frozen-lockfile ---'
+            tail -n 30 "$LOG"
+          } > "$REPORT" 2>&1
+          ESCAPED="$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' "$REPORT" | awk 'BEGIN{ORS="%0A"} {print}')"
+          echo "::error title=pnpm install failed on macOS::${ESCAPED}"
+          echo '--- tail ---'
+          tail -n 30 "$LOG"
