@@ -30,11 +30,13 @@ env:
 jobs:
   ipa:
     name: Build unsigned IPA
-    # Pinned instead of `macos-latest`: the alias never provisioned a runner on
-    # this fork (the job queued for 15 minutes and was cancelled with no runner
-    # assigned), while the explicit `macos-26` label builds the same toolchain
-    # here. Revisit if the alias proves healthy again.
-    runs-on: macos-26
+    # Intel macOS 26 instead of the arm64 `macos-latest` / `macos-26`: GitHub's
+    # hosted arm64 pool left this job unacquired (queued 15 minutes, cancelled
+    # with runner_id=0, annotation: "capacity constraints ... macOS arm64
+    # runners"), while the x64 image carries the same macOS 26 / Xcode 26
+    # toolchain and builds the same arm64 iOS device binary. Revisit when the
+    # arm64 pool proves healthy again.
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - name: Check out repository
