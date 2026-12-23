@@ -30,7 +30,11 @@ env:
 jobs:
   ipa:
     name: Build unsigned IPA
-    runs-on: macos-latest
+    # Pinned instead of `macos-latest`: the alias never provisioned a runner on
+    # this fork (the job queued for 15 minutes and was cancelled with no runner
+    # assigned), while the explicit `macos-26` label builds the same toolchain
+    # here. Revisit if the alias proves healthy again.
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - name: Check out repository
