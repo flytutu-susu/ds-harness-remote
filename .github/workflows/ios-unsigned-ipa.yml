@@ -30,14 +30,14 @@ env:
 jobs:
   ipa:
     name: Build unsigned IPA
-    # Intel macOS 26 instead of the arm64 `macos-latest` / `macos-26`: GitHub's
-    # hosted arm64 pool left this job unacquired (queued 15 minutes, cancelled
-    # with runner_id=0, annotation: "capacity constraints ... macOS arm64
-    # runners"), while the x64 image carries the same macOS 26 / Xcode 26
-    # toolchain and builds the same arm64 iOS device binary. Revisit when the
-    # arm64 pool proves healthy again.
-    runs-on: macos-26-intel
-    timeout-minutes: 60
+    # Same arm64 image as ci.yml's ios-build, which is the configuration the
+    # commit history and upstream CI exercise. The arm64 pool earlier failed
+    # to acquire a runner for this fork ("capacity constraints ... macOS arm64
+    # runners"); that was transient capacity, not the label. The x64
+    # `macos-26-intel` fallback acquired a runner but stalled in `pod install`
+    # until the runner was lost, so arm64 is preferred.
+    runs-on: macos-latest
+    timeout-minutes: 75
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -120,6 +120,7 @@ jobs:
           restore-keys: ${{ runner.os }}-pods-
 
       - name: Install CocoaPods
+        id: pods
         env:
           EXPO_USE_PRECOMPILED_MODULES: '1'
         # Run from inside apps/ios/ios, matching the layout the Expo Podfile
@@ -127,7 +128,32 @@ jobs:
         # evaluate relative to the working directory, and invoking with
         # --project-directory from the repository root breaks them.
         working-directory: apps/ios/ios
-        run: pod install
+        run: |
+          set +e
+          LOG="$RUNNER_TEMP/pod-install.log"
+          # A cold runner resolves 105 pods and downloads the prebuilt React
+          # Native / Expo xcframeworks. Upstream finishes this in under a
+          # minute with a warm Pods cache. Bound the cold run: past the limit
+          # it is stuck rather than slow, and the log tail is read back below.
+          LIMIT=1800
+          pod install > "$LOG" 2>&1 &
+          PID=$!
+          START=$(date +%s)
+          while kill -0 "$PID" 2>/dev/null; do
+            sleep 15
+            if [ $(( $(date +%s) - START )) -ge "$LIMIT" ]; then
+              echo "pod install exceeded ${LIMIT}s; terminating"
+              kill -TERM "$PID" 2>/dev/null
+              sleep 10
+              kill -KILL "$PID" 2>/dev/null
+              break
+            fi
+          done
+          wait "$PID"
+          STATUS=$?
+          echo "pod install exited with status ${STATUS} after $(( $(date +%s) - START ))s"
+          tail -n 120 "$LOG"
+          exit "$STATUS"
 
       # The "[CP-User] Build ExpoModulesJSI xcframework" build phase compiles an
       # SPM package through a nested `xcodebuild -quiet`, which swallows the real
@@ -272,23 +298,29 @@ jobs:
           files: artifacts/release/dsh-remote-ios-${{ github.ref_name }}-unsigned.ipa
           fail_on_unmatched_files: true
 
-      # The install output is otherwise only visible to signed-in users. On
-      # failure, publish its tail plus disk facts as an error annotation (the
-      # payload is capped well below GitHub's annotation limit).
-      - name: Report install failure details
-        if: failure() && steps.install.outcome == 'failure'
+      # The pnpm/pod logs are otherwise only visible to signed-in users. On a
+      # dependency failure, publish the tail plus disk facts as an error
+      # annotation (sized well below GitHub's annotation limit).
+      - name: Report dependency failure details
+        if: failure() && (steps.install.outcome == 'failure' || steps.pods.outcome == 'failure')
+        env:
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          PODS_OUTCOME: ${{ steps.pods.outcome }}
         run: |
           set -u
-          LOG="$RUNNER_TEMP/install.log"
-          test -f "$LOG" || exit 0
-          REPORT="$RUNNER_TEMP/install-report.txt"
+          REPORT="$RUNNER_TEMP/dependency-report.txt"
           {
             echo '--- disk ---'
             df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" 2>&1 | tail -n 4
-            echo '--- tail of pnpm install --frozen-lockfile ---'
-            tail -n 30 "$LOG"
+            if [ "$INSTALL_OUTCOME" = "failure" ] && [ -f "$RUNNER_TEMP/install.log" ]; then
+              echo '--- tail of pnpm install --frozen-lockfile ---'
+              tail -n 25 "$RUNNER_TEMP/install.log"
+            fi
+            if [ "$PODS_OUTCOME" = "failure" ] && [ -f "$RUNNER_TEMP/pod-install.log" ]; then
+              echo '--- tail of pod install ---'
+              tail -n 35 "$RUNNER_TEMP/pod-install.log"
+            fi
           } > "$REPORT" 2>&1
           ESCAPED="$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' "$REPORT" | awk 'BEGIN{ORS="%0A"} {print}')"
-          echo "::error title=pnpm install failed on macOS::${ESCAPED}"
-          echo '--- tail ---'
-          tail -n 30 "$LOG"
+          echo "::error title=Dependency install failed on macOS::${ESCAPED}"
+          cat "$REPORT"
