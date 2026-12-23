@@ -182,6 +182,7 @@ node scripts/verify-packed-webrtc.mjs
     - 一次性模拟器依赖 Docker、KVM、已缓存的 `haru_android.py` 指定镜像和 ADB 公钥。用 Android SDK 的 `sdkmanager --sdk_root="$HOME/.cache/dsh-haru-android/sdk" 'system-images;android-35;default;x86_64'` 预装手机系统镜像。缺少可用设备或模拟器启动失败时，验收会报错。
   - 工作流在提交任务前检查北京时间。23:00 到次日 09:00，Linux CI 使用 GitHub 托管，Haru E2E 跳过设备验收，HarmonyOS HAP 构建会报告 runner 不可用。可在开放时段重跑失败的 HAP 任务。23:00 前已排队的自托管任务仍可能在 23:00 后分配。
 - **[`.github/workflows/harmony-hap.yml`](../.github/workflows/harmony-hap.yml)** 仅在上游仓库的自托管 `harmonyos` runner 上通过手动触发或发布调用执行，不会自动在 fork PR 上运行。
+- **[`.github/workflows/ios-unsigned-ipa.yml`](../.github/workflows/ios-unsigned-ipa.yml)** 通过手动触发或 `v*` tag 运行：在 GitHub 托管的 macOS 机器上重编未签名 Release 版本，把 `Payload/DSHRemote.app` 打包为 `dsh-remote-ios-<version>-<build>-unsigned.ipa`。手动运行上传 `ios-unsigned-ipa-<sha>` artifact（保留 14 天），tag 运行（tag 必须等于 `v<expo.version>`）把 `dsh-remote-ios-<tag>-unsigned.ipa` 附加到该 tag 的 GitHub Release。全程不签名、不需要 Apple 凭据，由下载者用自己的 Apple ID 自行签名；打包步骤会遍历 `Payload/` 下每个 bundle（App、扩展、framework、资源 bundle），一旦发现真实签名或描述文件即失败。
 
 ### CI 失败排查与复验闭环
 
@@ -199,5 +200,5 @@ node scripts/verify-packed-webrtc.mjs
 
 ## 版本发布与许可证
 
-- **维护者发布**：正式版本号升级、npm 发布、GitHub Release、Docker 镜像、Android APK 与 HarmonyOS 未签名 HAP 均由维护者在上游仓库通过 `v*` tag 和 [`.github/workflows/release.yml`](../.github/workflows/release.yml) 统一执行（iOS 签名与 TestFlight 分发由 Xcode Cloud 负责，见 [`docs/ios-xcode-cloud.md`](ios-xcode-cloud.md)）。普通功能或修复 PR 请勿擅自修改各包版本号或在根目录执行 `npm publish`。
+- **维护者发布**：正式版本号升级、npm 发布、GitHub Release、Docker 镜像、Android APK 与 HarmonyOS 未签名 HAP 均由维护者在上游仓库通过 `v*` tag 和 [`.github/workflows/release.yml`](../.github/workflows/release.yml) 统一执行（iOS 签名与 TestFlight 分发由 Xcode Cloud 负责，未签名 iOS IPA 另见 [`docs/ios-build-and-release.md`](ios-build-and-release.md)，任意 fork 也可手动触发同一 workflow）。普通功能或修复 PR 请勿擅自修改各包版本号或在根目录执行 `npm publish`。
 - **开源协议**：本仓库采用 [MIT License](../LICENSE)（`Copyright (c) 2026 DSH Remote contributors`）。部分引入的上游组件保留原有协议（例如 [`packages/app-core/src/vendor/ds-bot/`](../packages/app-core/src/vendor/ds-bot/README.md) 遵循 Apache-2.0）。

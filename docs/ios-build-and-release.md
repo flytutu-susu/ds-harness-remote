@@ -20,12 +20,15 @@ because Xcode Cloud builds the workspace straight from the repository. `Pods/`,
 `expo prebuild --platform ios` deletes `ci_scripts/` and resets the team and
 version settings.
 
-## Signing is Xcode Cloud's job; Actions only verifies
+## Signing is Xcode Cloud's job; Actions only verifies and packages unsigned
 
-GitHub Actions never signs and never uploads. The unsigned `ios-build` job
-proves the app compiles on every relevant push, and Xcode Cloud — configured in
-App Store Connect against `apps/ios/ios/DSHRemote.xcworkspace` — owns signing,
-archiving and TestFlight distribution. Its bootstrap is
+GitHub Actions never signs and never uploads to Apple. Two jobs use no Apple
+credential at all: the unsigned `ios-build` job proves the app compiles on every
+relevant push, and `ios-unsigned-ipa` packs the same unsigned build into a
+downloadable `.ipa` that each downloader re-signs with their own Apple ID. Xcode
+Cloud — configured in App Store Connect against
+`apps/ios/ios/DSHRemote.xcworkspace` — stays the only path that signs, archives
+and distributes through TestFlight. Its bootstrap is
 `apps/ios/ios/ci_scripts/ci_post_clone.sh`; see
 [ios-xcode-cloud.md](ios-xcode-cloud.md).
 
@@ -38,17 +41,16 @@ one is ever reintroduced.
 never secrets. `EXPO_PUBLIC_DSH_REMOTE_SERVER` overrides the default server for
 a build; the in-app default stays user-editable.
 
-Forks build without any configuration: the compile-verification job disables
-code signing, and `app.config.js` omits `appleTeamId` when `APPLE_TEAM_ID` is
-unset.
+Forks build without any configuration: both unsigned jobs disable code signing,
+and `app.config.js` omits `appleTeamId` when `APPLE_TEAM_ID` is unset.
 
 ## Workflows
 
 **`ci.yml` → `ios-build`** compiles the app unsigned on every pull request or
 branch push that touches `apps/ios`, `packages/app-core`, the shared packages,
 `patches/` or the lockfile. It needs no Apple credentials, so it runs for fork
-pull requests and fork branches alike. It proves the app still builds; it
-cannot produce an installable artifact.
+pull requests and fork branches alike. It proves the app still builds; turning
+that build into a distributable archive is `ios-unsigned-ipa.yml`'s job.
 
 A `v*` tag does **not** run this workflow: a tag is the release signal consumed
 by Xcode Cloud (signed archive and TestFlight) and, on the upstream repository,
@@ -57,6 +59,53 @@ by `release.yml`. Documentation-only changes skip CI entirely via
 
 macOS runners bill at ten times the Linux rate, which is why the job stays
 behind a path filter.
+
+**`ios-unsigned-ipa.yml`** runs on manual dispatch and on `v*` tags. It rebuilds
+the unsigned Release configuration, packs `Payload/DSHRemote.app` into
+`dsh-remote-ios-<version>-<build>-unsigned.ipa`, and fails if that archive ever
+carries a real code signature or a provisioning profile. A manual run uploads the
+`ios-unsigned-ipa-<sha>` artifact (14 days); a tag run attaches
+`dsh-remote-ios-<tag>-unsigned.ipa` to that tag's GitHub Release, next to the
+Android APK and the unsigned HarmonyOS HAPs. See
+[Unsigned IPA for self-signing](#unsigned-ipa-for-self-signing).
+
+## Unsigned IPA for self-signing
+
+`ios-unsigned-ipa.yml` is the distribution path for people who sign apps
+themselves instead of using TestFlight. It needs no Apple credential, so it runs
+from a fork as well as from the upstream repository.
+
+- **How to get it.** Run the workflow from the Actions tab and download the
+  `ios-unsigned-ipa-<sha>` artifact, or download
+  `dsh-remote-ios-<tag>-unsigned.ipa` from the GitHub Release of a `v*` tag. A
+  tag only publishes when it matches the version `packages/plugin/package.json`
+  and `apps/ios/app.json` agree on, which is the coupling `release.yml` enforces
+  on upstream.
+- **What the archive is.** A zip whose `Payload/DSHRemote.app` is the unsigned
+  Release build: neither the app nor its extension carries `_CodeSignature` or
+  `embedded.mobileprovision`. The attention widget extension under `PlugIns/`
+  and the embedded frameworks are inside, and every bundle has to be re-signed
+  together. Packaging checks every bundle under `Payload/` and fails on a real
+  signing identity; an ad-hoc signature that a prebuilt framework may ship with
+  is tolerated, because re-signing replaces it.
+- **Which project it builds.** Like `ios-build`, the job regenerates `apps/ios/ios`
+  from `app.json` and the config plugins on a fresh checkout, so the archive
+  reflects the declarative configuration and carries no `DEVELOPMENT_TEAM`.
+  Xcode Cloud keeps archiving the committed project.
+- **How to sign it.** Any iOS signing tool (Sideloadly, AltStore, ESign,
+  爱思助手, …) applies a certificate and provisioning profile to the `.ipa`.
+  Those tools re-sign the nested `.appex` and frameworks automatically; a tool
+  that signs only the outer bundle produces a package iOS rejects at install or
+  launch time. A free Apple ID's provisioning profile is short-lived (AltStore
+  documents a one-week App ID lifetime) and the widget extension takes one of
+  the account's App ID slots, so such installs are re-signed periodically.
+- **Entitlements.** `apps/ios/ios/DSHRemote/DSHRemote.entitlements` is empty and
+  local Live Activities need no push entitlement, so a personal Apple ID
+  suffices to install and run the app. The widget's bundle identifier is
+  `<bundleIdentifier>.attention` and must stay a child of the app's identifier.
+
+It runs on a GitHub-hosted macOS runner, and that ten-times billing rate is why
+it is manual or tag-driven rather than path-triggered.
 
 ## Version coupling
 

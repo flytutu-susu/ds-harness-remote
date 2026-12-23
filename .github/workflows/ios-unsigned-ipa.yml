@@ -1,0 +1,256 @@
+name: iOS unsigned IPA
+
+# Packages a downloadable, unsigned .ipa that each downloader re-signs with
+# their own Apple ID (Sideloadly, AltStore, ESign, 爱思助手, ...).
+#
+# No Apple credential is involved: code signing stays disabled exactly as in
+# ci.yml's ios-build job, and nothing is ever submitted to Apple. Xcode Cloud
+# remains the only signed and TestFlight path.
+#
+# A manual run uploads the IPA as a workflow artifact. A `v*` tag additionally
+# attaches it to that tag's GitHub Release, mirroring the unsigned HarmonyOS
+# HAP and the Android APK. Only a collaborator with write access can push a tag
+# or dispatch a workflow, which is why `contents: write` is acceptable here.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-unsigned-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CI: true
+
+jobs:
+  ipa:
+    name: Build unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      # Expo SDK 57 needs a current Xcode. Rather than pinning a path that may
+      # not exist on a future image, take the runner default and log what is
+      # installed; pod install fails loudly if the toolchain is too old.
+      - name: Show Xcode toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | sed -n '1,12p'
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace packages
+        run: pnpm --filter './packages/**' -r build
+
+      - name: Check out Intelligent UI renderer source
+        uses: actions/checkout@v7
+        with:
+          repository: dreamfarer-space/deepseek-harness-intelligent-ui
+          # Pinned upstream PR #82 merge commit; update only after auditing the new artifact.
+          ref: f3735efffd823f8c34817f4e8554743ac3276225
+          path: .deps/deepseek-harness-intelligent-ui
+
+      - name: Verify pinned Intelligent UI renderer
+        run: |
+          test "$(git -C .deps/deepseek-harness-intelligent-ui rev-parse HEAD)" = "f3735efffd823f8c34817f4e8554743ac3276225" || { echo '::error::Unexpected renderer source commit'; exit 1; }
+          test "$(git -C .deps/deepseek-harness-intelligent-ui hash-object renderer/renderer.js)" = "ebac4a4c2199383458d4e1fa2121be0e6043c5c0" || { echo '::error::Unexpected renderer file content'; exit 1; }
+
+      - name: Bundle local renderers
+        env:
+          DSH_INTELLIGENT_UI_RENDERER_BUNDLE: ${{ github.workspace }}/.deps/deepseek-harness-intelligent-ui/renderer/renderer.js
+          DSH_REQUIRE_INTELLIGENT_UI: 'true'
+        run: pnpm --filter @ds-harness-remote/app-core run build:renderers
+
+      - name: Verify bundled renderers
+        env:
+          DSH_REQUIRE_INTELLIGENT_UI: 'true'
+        run: node packages/app-core/scripts/verify-intelligent-ui-renderer.mjs
+
+      # No APPLE_TEAM_ID: app.config.js omits appleTeamId, so the generated
+      # project carries no DEVELOPMENT_TEAM and signing stays off below. The
+      # build owned by Xcode Cloud signs the committed project instead.
+      - name: Generate iOS project
+        run: pnpm --dir apps/ios exec expo prebuild --platform ios --no-install
+
+      # The bare prebuild above regenerates apps/ios/ios from scratch, so the
+      # committed Podfile.lock no longer exists when this step runs; hashing it
+      # here would hash a deleted file and pin the cache to a constant key.
+      # Hash the regenerated Podfile and the iOS manifest instead.
+      - name: Cache CocoaPods
+        uses: actions/cache@v4
+        with:
+          path: apps/ios/ios/Pods
+          key: ${{ runner.os }}-pods-${{ hashFiles('apps/ios/ios/Podfile', 'apps/ios/package.json') }}
+          restore-keys: ${{ runner.os }}-pods-
+
+      - name: Install CocoaPods
+        env:
+          EXPO_USE_PRECOMPILED_MODULES: '1'
+        # Run from inside apps/ios/ios, matching the layout the Expo Podfile
+        # assumes: its backtick node resolution and use_native_modules! both
+        # evaluate relative to the working directory, and invoking with
+        # --project-directory from the repository root breaks them.
+        working-directory: apps/ios/ios
+        run: pod install
+
+      # The "[CP-User] Build ExpoModulesJSI xcframework" build phase compiles an
+      # SPM package through a nested `xcodebuild -quiet`, which swallows the real
+      # compiler error on failure. Building the slices here surfaces it, and the
+      # build phase then hits its per-slice hash cache.
+      - name: Pre-build ExpoModulesJSI xcframework
+        working-directory: apps/ios
+        run: |
+          JSI_PACKAGE="$(node -p "require('path').dirname(require.resolve('expo-modules-jsi/package.json', { paths: [require('path').dirname(require.resolve('expo/package.json'))] }))")"
+          PODS_ROOT="$PWD/ios/Pods" "${JSI_PACKAGE}/apple/scripts/build-xcframework.sh"
+
+      - name: Build unsigned
+        working-directory: apps/ios/ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace DSHRemote.xcworkspace \
+            -scheme DSHRemote \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build \
+            | xcbeautify
+
+      - name: Package the unsigned IPA
+        id: package
+        run: |
+          set -euo pipefail
+          APP="apps/ios/ios/build/Build/Products/Release-iphoneos/DSHRemote.app"
+          test -d "$APP" || { echo "::error::The unsigned app bundle is missing: $APP"; exit 1; }
+          VERSION="$(node -p "require('./apps/ios/app.json').expo.version")"
+          BUILD_NUMBER="$(node -p "require('./apps/ios/app.json').expo.ios.buildNumber")"
+          NAME="dsh-remote-ios-${VERSION}-${BUILD_NUMBER}-unsigned.ipa"
+          rm -rf artifacts/ios
+          mkdir -p artifacts/ios/Payload
+          # ditto, not zip: it keeps the framework symlinks inside the app bundle
+          # intact, which a signing tool needs when it re-signs every embedded
+          # bundle. Only Payload/ is packed, so the archive is a valid IPA.
+          ditto "$APP" "artifacts/ios/Payload/DSHRemote.app"
+          (cd artifacts/ios && ditto -c -k --sequesterRsrc --keepParent Payload "$NAME")
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(shasum -a 256 "artifacts/ios/$NAME" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+      # Fail closed: an archive that is signed, incomplete, or missing the
+      # attention widget is not a self-signable package. The app declares no
+      # entitlements (DSHRemote.entitlements is empty), so a downloader's own
+      # Apple ID needs no App Group or push entitlement to install it.
+      - name: Verify the IPA is complete and unsigned
+        run: |
+          set -euo pipefail
+          IPA="artifacts/ios/${{ steps.package.outputs.name }}"
+          EXTRACTED="$RUNNER_TEMP/ipa-verify"
+          rm -rf "$EXTRACTED"
+          ditto -x -k "$IPA" "$EXTRACTED"
+          APP="$EXTRACTED/Payload/DSHRemote.app"
+          test -x "$APP/DSHRemote" || { echo '::error::The IPA has no app executable'; exit 1; }
+          APPEX="$(find "$APP" -maxdepth 2 -name '*.appex' -print -quit)"
+          test -n "$APPEX" || { echo '::error::The attention widget extension is not embedded'; exit 1; }
+          # Every bundle, not just the app and its extension: a nested framework
+          # or resource bundle signed with a real identity would otherwise ride
+          # into the downloader's install unnoticed.
+          find "$EXTRACTED/Payload" -type d \
+            \( -name '*.app' -o -name '*.appex' -o -name '*.framework' -o -name '*.bundle' -o -name '*.xpc' \) \
+            > "$RUNNER_TEMP/bundles.txt"
+          find "$EXTRACTED/Payload" -type f -name '*.dylib' >> "$RUNNER_TEMP/bundles.txt"
+          BUNDLES=0
+          while IFS= read -r BUNDLE; do
+            BUNDLES=$((BUNDLES + 1))
+            test ! -e "$BUNDLE/embedded.mobileprovision" || { echo "::error::A provisioning profile is embedded in $BUNDLE"; exit 1; }
+            if SIGNATURE="$(codesign -dv "$BUNDLE" 2>&1)"; then
+              # The signing identity decides, not the _CodeSignature directory:
+              # ad-hoc signatures create that directory too, and the prebuilt
+              # React Native frameworks may already ship with one. An ad-hoc
+              # signature carries no identity and the downloader's own
+              # certificate replaces it; a real identity must never ship.
+              case "$SIGNATURE" in
+                *Signature=adhoc*) ;;
+                *)
+                  echo "::error::A real code signature is present on $BUNDLE; the IPA must stay unsigned"
+                  printf '%s\n' "$SIGNATURE"
+                  exit 1
+                  ;;
+              esac
+            fi
+          done < "$RUNNER_TEMP/bundles.txt"
+          echo "Verified $BUNDLES bundles: $(basename "$APPEX") is embedded and none carries a real signature."
+
+      - name: Summarize the unsigned IPA
+        run: |
+          {
+            echo '### Unsigned iOS IPA'
+            echo
+            echo "- Archive: \`${{ steps.package.outputs.name }}\`"
+            echo "- SHA-256: \`${{ steps.package.outputs.sha256 }}\`"
+            echo '- Code signing: none. Each downloader re-signs it with their own Apple ID (Sideloadly, AltStore, ESign, ...).'
+            echo '- Signing must cover `DSHRemote.app`, its `PlugIns/*.appex` extension, and the embedded frameworks; the tools above do this automatically.'
+            echo '- The app declares no entitlements of its own, so no App Group or push entitlement is required to install it.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the unsigned IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-unsigned-ipa-${{ github.sha }}
+          path: artifacts/ios/*.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      # A tag is the release signal and release.yml already rejects a tag that
+      # disagrees with the manifests. Refuse to publish under a tag that does not
+      # carry this version, so a stray tag cannot create a Release asset whose
+      # name misrepresents the build. The artifact above is already uploaded.
+      - name: Verify the tag carries this version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          set -euo pipefail
+          IOS_VERSION="$(node -p "require('./apps/ios/app.json').expo.version")"
+          PLUGIN_VERSION="$(node -p "require('./packages/plugin/package.json').version")"
+          test "$IOS_VERSION" = "$PLUGIN_VERSION" || {
+            echo "::error::apps/ios/app.json (${IOS_VERSION}) and packages/plugin/package.json (${PLUGIN_VERSION}) disagree; release.yml rejects such a tag, so no Release is published here"
+            exit 1
+          }
+          test "$GITHUB_REF_NAME" = "v${PLUGIN_VERSION}" || {
+            echo "::error::Tag $GITHUB_REF_NAME does not match version v${PLUGIN_VERSION} from apps/ios/app.json and packages/plugin/package.json; refusing to attach the IPA to a Release"
+            exit 1
+          }
+
+      - name: Stage the release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          mkdir -p artifacts/release
+          cp "artifacts/ios/${{ steps.package.outputs.name }}" \
+            "artifacts/release/dsh-remote-ios-${{ github.ref_name }}-unsigned.ipa"
+
+      - name: Attach the IPA to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: artifacts/release/dsh-remote-ios-${{ github.ref_name }}-unsigned.ipa
+          fail_on_unmatched_files: true

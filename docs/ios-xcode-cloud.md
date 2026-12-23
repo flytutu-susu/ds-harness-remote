@@ -1,14 +1,17 @@
 # iOS Xcode Cloud 配置
 
-iOS 的分工：**GitHub Actions 只验证编译（无签名、零凭据），Xcode Cloud 负责签名、
-归档和 TestFlight 分发**。
+iOS 的分工：**GitHub Actions 只验证编译并打包未签名 IPA（无签名、零凭据），
+Xcode Cloud 负责签名、归档和 TestFlight 分发**。
 
-| | GitHub Actions（`ci.yml` → `ios-build`） | Xcode Cloud |
-| --- | --- | --- |
-| 职责 | 证明代码能编译 | 签名 + 归档 + TestFlight 分发 |
-| 触发 | push / PR（路径过滤） | 分支 / tag / PR，在 App Store Connect 里配 |
-| 签名 | 关闭（`CODE_SIGNING_ALLOWED=NO`） | Apple 侧管理，仓库零凭据 |
-| 前提 | 无 | 已提交的原生工程（本方案） |
+| | GitHub Actions（`ci.yml` → `ios-build`） | GitHub Actions（`ios-unsigned-ipa.yml`） | Xcode Cloud |
+| --- | --- | --- | --- |
+| 职责 | 证明代码能编译 | 打包未签名 IPA 供下载者自行签名 | 签名 + 归档 + TestFlight 分发 |
+| 触发 | push / PR（路径过滤） | 手动触发 / `v*` tag | 分支 / tag / PR，在 App Store Connect 里配 |
+| 签名 | 关闭（`CODE_SIGNING_ALLOWED=NO`） | 关闭（`CODE_SIGNING_ALLOWED=NO`） | Apple 侧管理，仓库零凭据 |
+| 前提 | 无 | 无 | 已提交的原生工程（本方案） |
+
+未签名 IPA 的产出与自签说明见
+[ios-build-and-release.md](ios-build-and-release.md#unsigned-ipa-for-self-signing)。
 
 Xcode Cloud 只执行 **workspace 旁边** 的 `ci_scripts/ci_post_clone.sh`（放仓库根
 目录不会被运行，私有仓库实测过），且要求工程在仓库里存在——所以本方案提交
@@ -32,7 +35,8 @@ team id 随 pbxproj 提交不是机密泄露：它出现在每一个已上架二
   起始条件**不配分支**，日常推送不会消耗 Xcode Cloud 时长。
 - **`v*` tag** → Xcode Cloud 的唯一触发条件：起始条件选 **Tag**（模式 `v*`）。
   tag 同时触发 upstream 的 `release.yml`（npm/GitHub Release/Android APK/容器
-  镜像）——iOS 的签名构建与 TestFlight 分发只发生在 Xcode Cloud。
+  镜像）与 `ios-unsigned-ipa.yml`（把该版本的未签名 IPA 附加到同一个 GitHub
+  Release）——iOS 的**签名**构建与 TestFlight 分发只发生在 Xcode Cloud。
 
 ## 网页配置步骤（正式形态，配置在 upstream 仓库）
 
@@ -68,7 +72,8 @@ team id 随 pbxproj 提交不是机密泄露：它出现在每一个已上架二
   两个配置块），Xcode Cloud 会自动递增 TestFlight build number，`buildNumber`
   只需是下限。
 - 曾存在的 Actions 签名上传链路（`ios-release.yml`）已移除：Xcode Cloud 是唯一
-  分发通道，日常推送只需 `ci.yml` 的无签名编译验证通过。仓库里的
+  **签名**分发通道，日常推送只需 `ci.yml` 的无签名编译验证通过；需要自行签名的
+  下载者走 `ios-unsigned-ipa.yml`，它同样零凭据，且不产出任何签名材料。仓库里的
   `APP_STORE_CONNECT_*` secrets 与 `IOS_TEAM_ID` variable 当前无任何 workflow
   读取，保留无害；将来若恢复 Actions 签名路径可直接复用。
 
