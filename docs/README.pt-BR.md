@@ -16,7 +16,7 @@
   <a href="README.md"><img src="https://img.shields.io/badge/Documenta%C3%A7%C3%A3o-blue?logo=googledocs&amp;logoColor=white" alt="Documentação"></a>
   <a href="https://dsh.r2049.cn/app"><img src="https://img.shields.io/badge/Web-4D6BFE?logo=googlechrome&amp;logoColor=white" alt="Web"></a>
   <a href="https://github.com/liguobao/ds-harness-remote/releases/latest"><img src="https://img.shields.io/badge/Android-3DDC84?logo=android&amp;logoColor=white" alt="Android"></a>
-  <a href="https://github.com/liguobao/ds-harness-remote/issues/20"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
+  <a href="ios-self-signing.md"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ Funciona com a versão desktop do DeepSeek Harness. Instale a versão mais recen
 | Android | App nativo | Suportado | Baixe o APK em [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest); veja o [guia do Android](../apps/android/README.md) |
 | HarmonyOS | App nativo | Suportado | Baixe em [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest) |
 | DSH Go | Um app excelente feito por ccch1mneyyy | Suportado | Veja [ccch1mneyyy/dsh-go: rode o DSH direto no celular ou controle remotamente o DSH do seu computador.](https://github.com/ccch1mneyyy/dsh-go) |
-| iOS | Beta no TestFlight | Beta | Ainda não foi lançado publicamente; veja a [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) |
+| iOS | App nativo | Suportado (assinatura própria) | Baixe o IPA não assinado em [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) e siga o [guia de instalação e reassinatura do iOS](ios-self-signing.md); o beta no TestFlight continua disponível pela [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) |
 | dsh-TUI | Pacote de Host independente + CLI | Verificações principais aprovadas | Instale a versão correspondente do `ds-harness-remote-tui`; veja as [versões testadas e limitações](compatibility.md). O instalador não cria um serviço Web para ele |
 | Linux | Servidor na nuvem | Suportado | Entre no [site oficial](https://dsh.r2049.cn/) para instalar com um único comando. |
 
@@ -93,15 +93,15 @@ Baixe o APK mais recente em [GitHub Releases](https://github.com/liguobao/ds-har
 
 Mantenha conversas conectadas em vários workspaces ao mesmo tempo e use o **Bot mode**, baseado no [Fei2411/DS-Bot](https://github.com/Fei2411/DS-Bot).
 
+### Cliente nativo para iOS
+
+Baixe o IPA não assinado em [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) e siga o [guia de instalação e reassinatura do iOS](ios-self-signing.md) para instalá-lo com sua própria Apple ID. É preciso um computador apenas na primeira configuração do SideStore; depois disso, instalação, atualização e renovação podem ser feitas direto no iPhone. O [beta no TestFlight](https://github.com/liguobao/ds-harness-remote/issues/20) continua disponível por convite.
+
 ## DSH Go: o DeepSeek Harness no bolso, para rodar no celular ou controlar seu computador à distância
 
 O [ccch1mneyyy/dsh-go](https://github.com/ccch1mneyyy/dsh-go) já vem com suporte ao protocolo do ds-harness-remote. Você pode rodar o DeepSeek Harness localmente no celular ou se conectar ao seu computador remotamente.
 
 Depois de instalar o plugin ds-harness-remote no DSH Go do celular, você também pode acessar o DSH do celular pelo computador ou pela web e usar o Mobile Use sem complicação.
-
-### Cliente para iOS
-
-- [Participe do beta](https://github.com/liguobao/ds-harness-remote/issues/20)
 
 ## Primeiros passos
 
@@ -248,7 +248,7 @@ Ele configura um serviço de sistema do systemd, então o Host, as ferramentas d
 
 **Posso instalar o app de iOS diretamente?**
 
-Por enquanto ele está em beta no TestFlight e ainda não foi lançado publicamente; veja a [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20).
+Sim. Baixe o IPA não assinado em [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) e siga o [guia de instalação e reassinatura do iOS](ios-self-signing.md) para assiná-lo com sua própria Apple ID usando o SideStore. É preciso um computador apenas na primeira configuração; as renovações seguintes podem ser feitas no próprio iPhone. O app continua fora da App Store, e o [beta no TestFlight](https://github.com/liguobao/ds-harness-remote/issues/20) segue disponível por convite.
 
 **Qual a diferença em relação ao frp, a um túnel ou a uma área de trabalho remota?**
 
@@ -289,6 +289,7 @@ A maior parte da documentação técnica está em inglês ou chinês.
 - [Changelog](CHANGELOG.md)
 - [Política de privacidade](PRIVACY.md)
 - [Guia do Android](../apps/android/README.md)
+- [Guia de instalação e reassinatura do iOS](ios-self-signing.md)
 - A base de desenvolvimento atual é `dsh-v0.2.3-alpha.4`; o escopo da validação está no [guia de compatibilidade](compatibility.md).
 
 ## Links
@@ -317,7 +318,7 @@ Seja qual for a sua experiência, sua participação é muito bem-vinda:
 
 - **Abrir issues**: relate bugs, proponha recursos ou conte como foi sua experiência de uso.
 - **Docs e tradução**: melhore os guias, deixe as explicações mais claras ou ajude a manter a documentação sincronizada entre os idiomas.
-- **Testes em várias plataformas**: rode o projeto nos seus dispositivos (Desktop / Web / Android) e conte como ele se comporta no uso real.
+- **Testes em várias plataformas**: rode o projeto nos seus dispositivos (Desktop / Web / Android / iOS) e conte como ele se comporta no uso real.
 - **Código e revisão**: pegue tarefas em aberto, corrija bugs, implemente recursos ou ajude a revisar Pull Requests da comunidade.
 
 Quer começar? Leia o [Guia de contribuição](../.github/CONTRIBUTING.md) ([简体中文](CONTRIBUTING.zh.md)) para preparar o ambiente e ver os comandos de verificação e as orientações para PRs.

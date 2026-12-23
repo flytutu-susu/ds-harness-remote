@@ -16,7 +16,7 @@
   <a href="README.md"><img src="https://img.shields.io/badge/%E6%96%87%E6%A1%A3-blue?logo=googledocs&amp;logoColor=white" alt="文档"></a>
   <a href="https://dsh.r2049.cn/app"><img src="https://img.shields.io/badge/Web-4D6BFE?logo=googlechrome&amp;logoColor=white" alt="Web"></a>
   <a href="https://github.com/liguobao/ds-harness-remote/releases/latest"><img src="https://img.shields.io/badge/Android-3DDC84?logo=android&amp;logoColor=white" alt="Android"></a>
-  <a href="https://github.com/liguobao/ds-harness-remote/issues/20"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
+  <a href="ios-self-signing.zh.md"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@ Harness 始终运行在工作电脑上，原有的工作区、工具和项目配
 | Android | 原生 App | 已支持 | 从 [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest) 下载 APK，见 [Android 说明](../apps/android/README.md) |
 | HarmonyOS | 原生 App | 已支持 | 从 [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest) 下载 |
 | DSH Go | C佬精品 | 已支持 | 详情见：[ccch1mneyyy/dsh-go: 手机上直接跑，也能遥控你电脑上的 DSH。](https://github.com/ccch1mneyyy/dsh-go)
-| iOS | TestFlight 内测 | 内测 | 未公开上架，入口见 [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) |
+| iOS | 原生 App | 已支持（自签名） | 从 [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) 下载未签名 IPA，按 [iOS 自签名指南](ios-self-signing.zh.md) 安装并续签；TestFlight 内测仍见 [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) |
 | dsh-TUI | 独立 Host 组合包 + CLI | 核心真机验收通过 | 安装同版本 `ds-harness-remote-tui`，见[验证版本与边界](compatibility.md)；安装脚本不会为它自动创建 Web 服务 |
 | Linux  | 云服务器  | 已支持 | [官网](https://dsh.r2049.cn/)登录后一键安装。
 
@@ -93,16 +93,15 @@ DSH 0.2.2 起，npm 安装支持在插件页检查版本和一键更新；热更
 
 支持同时使用多工作区连接对话，同时创造性加入了 「Bot 模式」（ Power by [Fei2411/DS-Bot](https://github.com/Fei2411/DS-Bot)）
 
+### 原生 iOS 客户端
+
+从 [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) 下载未签名 IPA，然后用自己的 Apple ID 按 [iOS 自签名安装与续签指南](ios-self-signing.zh.md) 安装。首次配置 SideStore 需要一台电脑，之后安装、更新和续签都可以直接在手机上完成；[TestFlight 内测](https://github.com/liguobao/ds-harness-remote/issues/20) 仍可按邀请参与。
+
 ## DSH Go - DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。
 
 [ccch1mneyyy/dsh-go](https://github.com/ccch1mneyyy/dsh-go)：内置 ds-harness-remote 协议，既可以在手机本机运行 DeepSeek Harness，也可以远程连接电脑。
 
 在手机端DSH Go安装 ds-harness-remote 插件后，电脑端、Web端一样可以远程到手机上的DSH，丝滑使用Mobile Use.
-
-
-### iOS 客户端
-
-- [内测招募](https://github.com/liguobao/ds-harness-remote/issues/20)
 
 ## 快速开始
 
@@ -253,7 +252,7 @@ CodeX/ACP 保留独立数据面，Desktop 内存投影统一使用 Typert。
 
 **iOS 可以直接装吗？**
 
-目前是 TestFlight 内测，未公开上架，入口见 [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20)。
+可以。从 [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) 下载未签名 IPA，按 [iOS 自签名安装与续签指南](ios-self-signing.zh.md) 用 SideStore 和你的 Apple ID 签名安装。首次配置需要一台电脑，之后的续签可以直接在手机上完成。应用仍不在 App Store 上架，[TestFlight 内测](https://github.com/liguobao/ds-harness-remote/issues/20) 也仍可按邀请参与。
 
 **和 frp、内网穿透或远程桌面有什么不同？**
 
@@ -293,6 +292,7 @@ DS Bot 是一个基于 DeepSeek Harness（简称 dsh）的 bot 插件，插件�
 - [更新记录](CHANGELOG.md)
 - [隐私说明](PRIVACY.md)
 - [Android 说明](../apps/android/README.md)
+- [iOS 自签名安装与续签指南](ios-self-signing.zh.md)
 - 当前开发适配基线为 `dsh-v0.2.3-alpha.4`，验证范围见[兼容性说明](compatibility.zh.md)。
 
 ## 友情链接
@@ -321,7 +321,7 @@ DS Bot 是一个基于 DeepSeek Harness（简称 dsh）的 bot 插件，插件�
 
 - **提交 Issue**：发现异常、有新功能设想，或对使用体验有更好的建议？欢迎随时发起讨论。
 - **文档与多语言**：完善使用指南、修正表述细节，或协助保持中文、英文与日文文档同步。
-- **测试与多端体验**：在你的实际环境中（Desktop / Web / Android）体验运行，反馈真实场景下的表现。
+- **测试与多端体验**：在你的实际环境中（Desktop / Web / Android / iOS）体验运行，反馈真实场景下的表现。
 - **代码与代码审查**：认领待办事项、修复缺陷、实现新特性，或是协助 Review 社区的 Pull Request。
 
 准备开始参与？请先阅读[贡献指南](CONTRIBUTING.zh.md)（[English](../.github/CONTRIBUTING.md)），了解开发环境、验证命令与 PR 提交规范。

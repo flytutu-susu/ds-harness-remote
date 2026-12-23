@@ -4,9 +4,12 @@ The iOS client for [DSH Remote](../../README.md): end-to-end encrypted remote
 access to DeepSeek Harness, CodeX, Claude Code and other workspaces from your
 iPhone or iPad.
 
-It is distributed through TestFlight; see
-[issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) for the
-current beta status.
+Download the unsigned IPA from [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest)
+and sign it with your own Apple ID using the
+[iOS self-signing guide](../../docs/ios-self-signing.md). A computer is needed
+only for the first SideStore setup; later renewals happen on the iPhone. The
+[TestFlight beta](https://github.com/liguobao/ds-harness-remote/issues/20)
+remains available by invitation.
 
 ## What is in this directory
 
@@ -28,9 +31,12 @@ The repository includes the generated `ios/` workspace and its embedded widget t
 
 ## Requirements
 
-- iOS 16.4 or later
-- macOS with Xcode 26 or later to build
+- iOS 16.4 or later to install and run the app
+- macOS with Xcode 26 or later to build it from source
 - Node 24, pnpm 9.15.4
+
+Installing the prebuilt unsigned IPA does not need a Mac or Xcode; see the
+[iOS self-signing guide](../../docs/ios-self-signing.md).
 
 ## Building
 
@@ -52,7 +58,9 @@ native modules, so it requires a development build or a release archive.
 Full build, signing and release documentation is in
 [docs/ios-build-and-release.md](../../docs/ios-build-and-release.md), and the
 Xcode Cloud signing workflow is in
-[docs/ios-xcode-cloud.md](../../docs/ios-xcode-cloud.md).
+[docs/ios-xcode-cloud.md](../../docs/ios-xcode-cloud.md). Self-signing and
+on-device renewal are covered in
+[docs/ios-self-signing.md](../../docs/ios-self-signing.md).
 
 ## Contributing
 

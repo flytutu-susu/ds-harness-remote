@@ -11,7 +11,8 @@ Xcode Cloud 负责签名、归档和 TestFlight 分发**。
 | 前提 | 无 | 无 | 已提交的原生工程（本方案） |
 
 未签名 IPA 的产出与自签说明见
-[ios-build-and-release.md](ios-build-and-release.md#unsigned-ipa-for-self-signing)。
+[ios-build-and-release.md](ios-build-and-release.md#unsigned-ipa-for-self-signing)；
+手机端 SideStore 安装与续签步骤见 [iOS 自签名安装与续签指南](ios-self-signing.zh.md)（[English](ios-self-signing.md)）。
 
 Xcode Cloud 只执行 **workspace 旁边** 的 `ci_scripts/ci_post_clone.sh`（放仓库根
 目录不会被运行，私有仓库实测过），且要求工程在仓库里存在——所以本方案提交

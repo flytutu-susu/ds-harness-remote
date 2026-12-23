@@ -75,6 +75,10 @@ Android APK and the unsigned HarmonyOS HAPs. See
 themselves instead of using TestFlight. It needs no Apple credential, so it runs
 from a fork as well as from the upstream repository.
 
+For step-by-step SideStore installation, on-device renewal, and
+troubleshooting, see the [iOS self-signing guide](ios-self-signing.md)
+([简体中文](ios-self-signing.zh.md)).
+
 - **How to get it.** Run the workflow from the Actions tab and download the
   `ios-unsigned-ipa-<sha>` artifact, or download
   `dsh-remote-ios-<tag>-unsigned.ipa` from the GitHub Release of a `v*` tag. A

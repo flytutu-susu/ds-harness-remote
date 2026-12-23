@@ -16,7 +16,7 @@
   <a href="docs/README.md"><img src="https://img.shields.io/badge/Documentation-blue?logo=googledocs&amp;logoColor=white" alt="Documentation"></a>
   <a href="https://dsh.r2049.cn/app"><img src="https://img.shields.io/badge/Web-4D6BFE?logo=googlechrome&amp;logoColor=white" alt="Web"></a>
   <a href="https://github.com/liguobao/ds-harness-remote/releases/latest"><img src="https://img.shields.io/badge/Android-3DDC84?logo=android&amp;logoColor=white" alt="Android"></a>
-  <a href="https://github.com/liguobao/ds-harness-remote/issues/20"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
+  <a href="docs/ios-self-signing.md"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ The DeepSeek Harness desktop edition is supported. Install the latest release:
 | Android | Native app | Supported | Download the APK from [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest); see the [Android guide](apps/android/README.md) |
 | HarmonyOS | Native app | Supported | Download from [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest) |
 | DSH Go | A standout app by ccch1mneyyy | Supported | See [ccch1mneyyy/dsh-go: run DSH directly on your phone or control DSH on your computer remotely.](https://github.com/ccch1mneyyy/dsh-go) |
-| iOS | TestFlight beta | Beta | Not publicly released; see [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) |
+| iOS | Native app | Supported (self-signing) | Download the unsigned IPA from [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) and follow the [iOS self-signing guide](docs/ios-self-signing.md); the TestFlight beta remains available via [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) |
 | dsh-TUI | Standalone Host bundle + CLI | Core device checks passed | Install matching `ds-harness-remote-tui`; see [tested versions and limits](docs/compatibility.md). The installer does not create a Web service for it |
 | Linux | Cloud server | Supported | Sign in on the [official website](https://dsh.r2049.cn/) to install with one command. |
 
@@ -93,15 +93,15 @@ Download the latest APK from [GitHub Releases](https://github.com/liguobao/ds-ha
 
 Keep conversations connected across multiple workspaces at once, and use **Bot mode**, powered by [Fei2411/DS-Bot](https://github.com/Fei2411/DS-Bot).
 
+### Native iOS client
+
+Download the unsigned IPA from [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest), then install and re-sign it with your own Apple ID following the [iOS self-signing guide](docs/ios-self-signing.md). The guide uses SideStore: a computer is needed only for the first setup, and installation, updates, and renewal all happen on the iPhone afterward. The [TestFlight beta](https://github.com/liguobao/ds-harness-remote/issues/20) remains available by invitation.
+
 ## DSH Go — DeepSeek Harness in your pocket: run it locally on your phone or control your computer remotely.
 
 [ccch1mneyyy/dsh-go](https://github.com/ccch1mneyyy/dsh-go) has built-in support for the ds-harness-remote protocol. You can run DeepSeek Harness locally on your phone or connect to your computer remotely.
 
 After installing the ds-harness-remote plugin in DSH Go on your phone, you can also connect to the phone’s DSH from your computer or the web and use Mobile Use seamlessly.
-
-### iOS client
-
-- [Join the beta](https://github.com/liguobao/ds-harness-remote/issues/20)
 
 ## Quick start
 
@@ -250,7 +250,7 @@ It configures a systemd system service, so the Host, Agent tools and remote term
 
 **Can I install the iOS app directly?**
 
-It is in TestFlight beta today and not publicly released; see [issue #20](https://github.com/liguobao/ds-harness-remote/issues/20).
+Yes. Download the unsigned IPA from [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) and follow the [iOS self-signing guide](docs/ios-self-signing.md) to sign it with your own Apple ID using SideStore. A computer is needed only for the first setup; later renewals can be done on the iPhone. The app is still not on the App Store, and the [TestFlight beta](https://github.com/liguobao/ds-harness-remote/issues/20) remains available by invitation.
 
 **How is this different from frp, a tunnel, or remote desktop?**
 
@@ -289,6 +289,7 @@ DS Bot is a bot plugin for DeepSeek Harness (dsh) that turns dsh into a bot. You
 - [Changelog](docs/CHANGELOG.md)
 - [Privacy policy](docs/PRIVACY.md)
 - [Android guide](apps/android/README.md)
+- [iOS self-signing guide](docs/ios-self-signing.md)
 - The current development baseline is `dsh-v0.2.3-alpha.4`; validation scope is documented in [the compatibility guide](docs/compatibility.md).
 
 ## Links
@@ -317,7 +318,7 @@ No matter your background, your involvement is deeply valued:
 
 - **Submit Issues**: Share bug reports, feature proposals, or user experience thoughts.
 - **Docs & Localization**: Improve guides, polish explanations, or help keep English, Chinese, and Japanese docs in sync.
-- **Testing & Cross-Platform**: Run the project across your devices (Desktop / Web / Android) and tell us how it feels in real environments.
+- **Testing & Cross-Platform**: Run the project across your devices (Desktop / Web / Android / iOS) and tell us how it feels in real environments.
 - **Code & Review**: Tackle open tasks, fix bugs, implement features, or help review community Pull Requests.
 
 Ready to get started? Read the [Contributing Guide](.github/CONTRIBUTING.md) ([简体中文](docs/CONTRIBUTING.zh.md)) for environment setup, verification commands, and PR guidelines.

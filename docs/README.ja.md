@@ -16,7 +16,7 @@
   <a href="README.md"><img src="https://img.shields.io/badge/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88-blue?logo=googledocs&amp;logoColor=white" alt="ドキュメント"></a>
   <a href="https://dsh.r2049.cn/app"><img src="https://img.shields.io/badge/Web-4D6BFE?logo=googlechrome&amp;logoColor=white" alt="Web"></a>
   <a href="https://github.com/liguobao/ds-harness-remote/releases/latest"><img src="https://img.shields.io/badge/Android-3DDC84?logo=android&amp;logoColor=white" alt="Android"></a>
-  <a href="https://github.com/liguobao/ds-harness-remote/issues/20"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
+  <a href="ios-self-signing.md"><img src="https://img.shields.io/badge/iOS-000000?logo=apple&amp;logoColor=white" alt="iOS"></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ DeepSeek Harness デスクトップ版に対応しています。最新リリー
 | Android | ネイティブアプリ | 対応 | [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest) から APK をダウンロードできます。[Android ガイド](../apps/android/README.md)を参照してください |
 | HarmonyOS | ネイティブアプリ | 対応済み | [Releases](https://github.com/liguobao/ds-harness-remote/releases/latest) からダウンロード |
 | DSH Go | ccch1mneyyy 氏の力作 | 対応済み | 詳細：[ccch1mneyyy/dsh-go: スマートフォンで直接実行したり、パソコン上の DSH をリモート操作したりできます。](https://github.com/ccch1mneyyy/dsh-go) |
-| iOS | TestFlight ベータ | ベータ | 一般公開はまだ行っていません。[Issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) を参照してください |
+| iOS | ネイティブアプリ | 対応（自己署名） | [Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) から未署名 IPA をダウンロードし、[iOS 自己署名ガイド](ios-self-signing.md) に従って署名・インストールします。TestFlight ベータは [Issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) から引き続き利用できます |
 | dsh-TUI | 独立 Host バンドル + CLI | 主要な実機検証済み | 同じバージョンの `ds-harness-remote-tui` を導入。[検証範囲](compatibility.md)を参照。Web サービスは自動作成されません |
 | Linux | クラウドサーバー | 対応 | [公式サイト](https://dsh.r2049.cn/)にログインすると、ワンコマンドでインストールできます。 |
 
@@ -91,15 +91,15 @@ DSH 0.2.2 以降では、npm からインストールしたプラグインのバ
 
 複数のワークスペースで同時に接続して会話を続けられます。[Fei2411/DS-Bot](https://github.com/Fei2411/DS-Bot) を利用した **Bot モード**も搭載しています。
 
+### ネイティブ iOS クライアント
+
+[Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) から未署名 IPA をダウンロードし、[iOS 自己署名ガイド](ios-self-signing.md) に従って自分の Apple ID でインストールします。SideStore の初回セットアップにはパソコンが必要ですが、その後のインストール、アップデート、更新はスマートフォンだけで行えます。[TestFlight ベータ](https://github.com/liguobao/ds-harness-remote/issues/20) も引き続き招待制で利用できます。
+
 ## DSH Go — DeepSeek Harness をポケットに。スマートフォンで実行し、パソコンもリモート操作。
 
 [ccch1mneyyy/dsh-go](https://github.com/ccch1mneyyy/dsh-go) は ds-harness-remote プロトコルを内蔵しており、スマートフォン上で DeepSeek Harness を実行したり、パソコンにリモート接続したりできます。
 
 スマートフォンの DSH Go に ds-harness-remote プラグインをインストールすると、パソコンや Web からスマートフォン上の DSH にもリモート接続でき、Mobile Use をスムーズに利用できます。
-
-### iOS クライアント
-
-- [ベータに参加する](https://github.com/liguobao/ds-harness-remote/issues/20)
 
 ## クイックスタート
 
@@ -248,7 +248,7 @@ systemd のシステムサービスを設定するためです。そのため Ho
 
 **iOS アプリを直接インストールできますか？**
 
-現在は TestFlight ベータで、一般公開はまだ行っていません。[Issue #20](https://github.com/liguobao/ds-harness-remote/issues/20) を参照してください。
+はい。[Releases](https://github.com/flytutu-susu/ds-harness-remote/releases/latest) から未署名 IPA をダウンロードし、[iOS 自己署名ガイド](ios-self-signing.md) に従って SideStore とご自身の Apple ID で署名・インストールしてください。初回セットアップにはパソコンが必要ですが、更新はスマートフォンだけで行えます。アプリは引き続き App Store では配信されていませんが、[TestFlight ベータ](https://github.com/liguobao/ds-harness-remote/issues/20) も招待制で利用できます。
 
 **frp、トンネル、リモートデスクトップとの違いは？**
 
@@ -287,6 +287,7 @@ DS Bot は DeepSeek Harness（dsh）を bot として利用できるようにす
 - [変更履歴](CHANGELOG.md)
 - [プライバシーポリシー](PRIVACY.md)
 - [Android ガイド](../apps/android/README.md)
+- [iOS 自己署名ガイド](ios-self-signing.md)
 - 現在の開発基準は `dsh-v0.2.3-alpha.4` です。検証範囲は[互換性ガイド](compatibility.md)に記載しています。
 
 ## 関連リンク
@@ -315,7 +316,7 @@ DS Bot は DeepSeek Harness（dsh）を bot として利用できるようにす
 
 - **Issue の起票**：不具合の報告、新機能の提案、操作性に関するアイデアなど、どんな気づきでも歓迎します。
 - **ドキュメントと多言語対応**：利用ガイドの改善、表現のブラッシュアップ、英語・中国語・日本語ドキュメントの同期支援。
-- **実機テストとフィードバック**：お使いの環境（Desktop / Web / Android）で動作を試し、実際の使用感を教えてください。
+- **実機テストとフィードバック**：お使いの環境（Desktop / Web / Android / iOS）で動作を試し、実際の使用感を教えてください。
 - **コードの作成とレビュー**：バグ修正、新機能の実装、またはコミュニティから寄せられた Pull Request のレビュー。
 
 開発環境の準備、検証コマンド、PR の進め方については [コントリビューションガイド](../.github/CONTRIBUTING.md)（[简体中文](CONTRIBUTING.zh.md)）をご覧ください。
